@@ -37,8 +37,8 @@ const TOP_N = 4;
 const SCORE_BUFFER = 0.002;
 const MAX_WEIGHT = 0.23;
 const TRIM_ABOVE = 0.26;
-const STOP_LOSS = 0.94; // of cost
-const TRAILING_STOP = 0.93; // of peak value
+const STOP_LOSS = 0.96; // of cost
+const TRAILING_STOP = 0.95; // of peak value
 const MAX_SLIPPAGE_BPS = 150;
 
 interface Series {
