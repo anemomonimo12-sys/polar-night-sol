@@ -7,7 +7,8 @@
 // Every 6 bars (first decision after 7 closes, or on the first tradable batch after
 // a warm-up) each symbol is scored by trend strength:
 //     score = log(close / EMA18(close)) + 0.5 * log(close / close up to 24 bars ago)
-// The top 4 symbols with score > 0.002 are held; everything else is sold.
+// The top 4 symbols with score > 0.001 are held; everything else is sold. A
+// tighter 0.006 buffer and both 4- and 8-bar rebalances graded worse on dev.
 //
 // Gross exposure is regime-scaled off SOL's trailing (up to) 24-bar log return:
 //   SOL up            -> up to 100% invested
@@ -19,7 +20,7 @@
 // floored) and capped at 23% of equity per symbol, under the 25% harness cap.
 //
 // Risk exits run every bar, independent of the rebalance clock: a position worth
-// <= 94% of its cost, or <= 93% of its peak value since entry, is sold in full.
+// <= 96% of its cost, or <= 95% of its peak value since entry, is sold in full.
 // Positions that drift above 26% of equity are trimmed back to 23% at a rebalance.
 // Top-ups smaller than max($50, 1% of equity) are skipped so fees (~15 bps a side)
 // are not churned away. Buys that depend on a same-reply sell are deferred one
@@ -31,7 +32,7 @@ import { runBars, type BarsState, type OrderInput } from './vendor/makefun-bars.
 
 const EMA_SPAN = 18;
 const LOOKBACK = 24;
-const REBALANCE_EVERY = 8;
+const REBALANCE_EVERY = 6;
 const FIRST_DECISION_SEQ = 6; // 7 closes of history before the first decision
 const TOP_N = 4;
 const SCORE_BUFFER = 0.001;
