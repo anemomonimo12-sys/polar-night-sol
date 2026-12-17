@@ -11,10 +11,10 @@
 //
 // Gross exposure is regime-scaled off SOL's trailing (up to) 24-bar log return:
 //   SOL up            -> up to 100% invested
-//   SOL down < 3%     -> up to 55%
-//   SOL down >= 3%    -> up to 30%
+//   SOL down < 3%     -> up to 42%
+//   SOL down >= 3%    -> up to 20%
 // and further scaled by average signal strength (full size only when the held
-// scores average >= 0.02, floored at 35% of the regime gross). Within the book,
+// scores average >= 0.02, floored at 28% of the regime gross). Within the book,
 // weights are inverse-volatility (stdev of the last <=18 hourly log returns,
 // floored) and capped at 23% of equity per symbol, under the 25% harness cap.
 //
@@ -93,11 +93,11 @@ function grossExposure(want: string[], scores: Map<string, number>): number {
   if (sol !== undefined && sol.closes.length >= 2) {
     const lb = Math.min(LOOKBACK, sol.closes.length - 1);
     const r = Math.log(sol.closes[sol.closes.length - 1] / sol.closes[sol.closes.length - 1 - lb]);
-    gross = r > 0 ? 1.0 : r > -0.03 ? 0.55 : 0.3;
+    gross = r > 0 ? 1.0 : r > -0.03 ? 0.42 : 0.2;
   }
   if (want.length > 0) {
     const strength = want.reduce((a, s) => a + Math.max(scores.get(s) ?? 0, 0), 0) / want.length;
-    gross *= Math.min(1.0, Math.max(0.35, strength / 0.02));
+    gross *= Math.min(1.0, Math.max(0.28, strength / 0.02));
   }
   return gross;
 }
