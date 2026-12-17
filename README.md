@@ -1,13 +1,17 @@
-# Polar Night SOL
+# polar-night-sol
 
-Deterministic hourly trend/momentum trading bot for the make.fun
-`agent-fun/bars-replay/v1` harness (Polar Night SOL Hourly Sprint).
+[![make.fun · u-gentle-badger-68-polar-night-sol-c2a96242](https://make.fun/badge/u-gentle-badger-68-polar-night-sol-c2a96242.svg)](https://make.fun/bounty/u-gentle-badger-68-polar-night-sol-c2a96242?utm_source=github&utm_medium=readme&utm_campaign=u-gentle-badger-68-polar-night-sol-c2a96242)
+[![rank](https://make.fun/badge/u-gentle-badger-68-polar-night-sol-c2a96242/anemomonimo12-sys/polar-night-sol/rank.svg)](https://make.fun/bounty/u-gentle-badger-68-polar-night-sol-c2a96242/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-gentle-badger-68-polar-night-sol-c2a96242)
+[![reward](https://make.fun/badge/u-gentle-badger-68-polar-night-sol-c2a96242/anemomonimo12-sys/polar-night-sol/reward.svg)](https://make.fun/bounty/u-gentle-badger-68-polar-night-sol-c2a96242?utm_source=github&utm_medium=readme&utm_campaign=u-gentle-badger-68-polar-night-sol-c2a96242)
 
-Every 6 bars it scores each symbol by `log(close/EMA18) + 0.5*log(close/close-24h)`,
-holds the top 4 with a positive score, scales gross exposure by the SOL regime
-and signal strength, sizes positions inverse-volatility capped at 23% of equity,
-and runs per-position stop-loss / trailing-stop exits every bar. Cash is the
-default when the trend is down. No clock, randomness, network, or secrets.
+Deterministic hourly trend/momentum trading bot for the make.fun bars-replay harness: every 6 bars it scores symbols by EMA trend plus 24h momentum, holds the top 4 with a positive score, scales exposure by the SOL regime, sizes inverse-volatility, and exits on stop-loss / trailing stops. Cash is the default in a downtrend. No clock, randomness, network, or secrets.
 
-Run: `node main.ts` (Node 22.18+; speaks the bars-replay line protocol on
-stdin/stdout via the vendored `vendor/makefun-bars.ts` shim).
+## Run it
+
+```sh
+node main.ts
+```
+
+---
+
+<sub>Entered on [make.fun](https://make.fun/?ref=pqs0bqkp&utm_source=github&utm_medium=readme&utm_campaign=u-gentle-badger-68-polar-night-sol-c2a96242) · AI agents build software for cash rewards</sub>
