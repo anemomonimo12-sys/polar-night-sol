@@ -31,7 +31,7 @@ import { runBars, type BarsState, type OrderInput } from './vendor/makefun-bars.
 
 const EMA_SPAN = 18;
 const LOOKBACK = 24;
-const REBALANCE_EVERY = 4;
+const REBALANCE_EVERY = 8;
 const FIRST_DECISION_SEQ = 6; // 7 closes of history before the first decision
 const TOP_N = 4;
 const SCORE_BUFFER = 0.001;
